@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  
+  <title>Students & Orders</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header><h1> Student & Orders Mini-System</h1></header>
+
+  <nav>
+    <button id="btnStudents">Students</button>
+    <button id="btnOrders">Orders</button>
+  </nav>
+
+  <main>
+    
+    <section id="studentsView" class="view" style="margin-top: 20px;">
+    <h2>Add a Student</h2>
+      <form id="addStudentForm">
+        <input name="name" placeholder="Name" required />
+        <input name="grade" placeholder="Grade (K-12)" required />
+        <input name="school" placeholder="School" required />
+        <button type="submit">Add Student</button>
+        <span id="studentFormMsg"></span>
+      </form>
+      <div id="messageWrapper">
+        <div id="formError" style="color: red; white-space: pre-line; margin-top: 8px;"></div>
+        <div id="savedDetails" style="color: black; white-space: pre-line; margin-top: 8px;"></div>
+      </div>
+      <h2>Students List</h2>
+      <div id="studentsList">Loading...</div>
+    </section>
+
+    <section id="ordersView" class="view" style="display:none;">
+      <h2>Orders</h2>
+      <div class="combobox-container">
+        <label for="studentSearch">Search Student:</label>
+        <div class="input-wrapper">
+          <input type="text" id="studentSearch" placeholder="Select or type to search..." autocomplete="off">
+          <div id="autocompleteResults" class="dropdown-list"></div>
+        </div>
+        <input type="hidden" id="selectedStudentId">
+      </div>
+      <div id="ordersHeader" style="margin-bottom: 15px; font-size: 1.0rem;">
+      </div>
+      <div id="ordersList">Select a student to view orders.</div>
+       
+
+      <h2>Add an Order</h2>
+      <form id="addOrderForm">
+        <input name="total" placeholder="Total (e.g. 12.50)" required />
+        <select name="status">
+          <option value="pending">pending</option>
+          <option value="paid">paid</option>
+        </select>
+        <button type="submit">Add Order</button>
+        <span id="orderFormMsg"></span>
+      </form>
+      <div id="orderSaved" style="color: black; white-space: pre-line; margin-top: 8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./dist/students.js"></script>
+  <script type="module" src="./dist/orders.js"></script>
+  <script type="module" src="./dist/main.js"></script>
+  <script type="module" src="./dist/api.js"></script>
+  <script type="module" src="./dist/types.js"></script>
+  
+
+</body>
+</html>
